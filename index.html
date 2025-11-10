@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script type="module" src="pak.js" defer></script>
+    <link rel="shortcut icon" href="flint.png" type="image/x-icon">
+    <style>
+        *,*::before,*::after{
+            padding:0;
+            margin:0;
+            box-sizing: border-box;
+        }
+        :root{
+            --bunds: 50vh;
+        }
+        .lknsad{
+            display: none;
+        }
+        nav{
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 10vh;
+            background: black;
+            display:flex;
+            align-items: center;
+            padding: 2vh;
+            overflow: hidden;
+            justify-content: space-between;
+            z-index: 1;
+            box-shadow: 0.5px 0.5px 1px yellow, -0.5px -0.5px 1px yellow;
+        }
+        nav p{
+            font-family: cursive;
+            font-size: 30px;
+            width: 30vh;
+            color:yellow;
+        }
+        nav div{
+            width: 60vh;
+            height: fit-content;
+            display: flex;
+            justify-content: space-between;
+        }
+        nav div a{
+            background: yellow;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-family: cursive;
+            width: 17vh;
+            height: 6vh;
+            color:black;
+            cursor: pointer;
+        }
+        nav div a:hover{
+            animation-name: naval;
+            animation-duration: 0.1s;
+            animation-play-state: running;
+        }
+        nav div a:active{
+            color:black;
+        }
+        @keyframes naval {
+            50%{
+                transform: translateY(4px);
+            }
+        }
+        body{
+            background: rgb(0, 0, 0);
+        }
+        .togglefollow{
+            width:4vh;
+            height:10vh;
+            background: yellow;
+            position: fixed;
+            right:0;
+            top: 40vh;
+            cursor: pointer;
+            font-size: 30px;
+            font-weight: bolder;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .follow{
+            width: 60vh;
+            height: 80vh;
+            background: yellow;
+            position: fixed;
+            top: 15.5vh;
+            right: 2vh;
+            display: none;
+            flex-direction: column;
+            z-index: 1;
+            box-shadow: 0.5px 0.5px 5px rgb(0, 0, 0),-0.1px -0.1px 5px rgb(0, 0, 0);
+        }
+        .follow .list{
+            background: none;
+            display: flex;
+            width: 100%;
+            height: fit-content;
+            justify-content: flex-end;
+            padding: 2vh;
+        }
+        .follow .list p{
+            background: red;
+            padding: 0.5vh 1vh;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .welcome{
+            width:70vh;
+            height: 70vh;
+            background: black;
+            border: 1px solid yellow;
+            margin-left: 4vh;
+            color: yellow;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1vh;
+            justify-content: space-evenly;
+            animation-name: anim;
+            animation-duration: 3s;
+            position: relative;
+            transition: 1s;
+            cursor: context-menu;
+        }
+        .wel .after{
+            position: absolute;
+            border: none;
+            width: 70vh;
+            background:none;
+            height: 10vh;
+            top: 20vh;
+            left: 4vh;
+            cursor: context-menu;
+            z-index: 1;
+        }
+        .wel .after:hover ~ .welcome{
+            transform: rotateX(-26deg);
+            box-shadow: 0px 15px 2px yellow;
+        }
+        .wel .before:hover ~ .welcome{
+            transform: rotateX(-26deg);
+            box-shadow: 0px -15px 2px yellow;
+        }
+        .wel .before{
+            content:"";
+            position: absolute;
+            border: none;
+            width: 70vh;
+            height: 10vh;
+            bottom: 10vh;
+            left: 4vh;
+            cursor: context-menu;
+            z-index: 1;
+        }
+        .welcome h1{
+            font-family: cursive;
+        }
+        @keyframes anim {
+            from{
+                transform: rotateY(180deg);
+            }
+        }
+        .welcome .welcoming{
+            margin-bottom: 2vh;
+            font-family: cursive;
+            line-height: 5vh;
+        }
+        .wel{
+            background: black;
+            width: 100%;
+            height: fit-content;
+            align-items: center;
+            margin-top: 20vh;
+            display: flex;
+            justify-content: space-between;
+        }
+        .users_info{
+            color: yellow;
+            margin-right: 6vh;
+            align-self: flex-end;
+            width: 45vh;
+            font-family: Arial, Helvetica, sans-serif;
+            padding: 1vh;
+            height: 30vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            border: 1px solid yellow;
+            cursor: crosshair;
+        }
+        .users_info div{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .tog_lan{
+            width: 5vh;
+            height: 3vh;
+            position: absolute;
+            font-size: 13px;
+            font-family: Arial, Helvetica, sans-serif;
+            cursor: pointer;
+            right: 70vh;
+            bottom: 2vh;
+            color: yellow;
+        }
+        .language{
+            width: 10vh;
+            height: 10vh;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-evenly;
+            font-family: cursive;
+            background: yellow;
+            position: fixed;
+            right:68vh;
+            top: 12vh;
+            box-shadow: 0.5px 0.5px 1px black,-0.5px -0.5px 1px black;
+        }
+        .language label{
+            padding: 0.1vh 2vh;
+        }
+        .language label:hover{
+            cursor: pointer;
+        }
+        #zips{
+            width: 100%;
+            height:fit-content;
+            background: black;
+            margin-top: 20vh;
+            align-items: center;
+            display: flex;
+            gap: 15vh;
+            flex-direction: column;
+        }
+        #zipsd{
+            width: 100%;
+            height: 140vh;
+            background: black;
+            margin-top: 20vh;
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        #zips .zimsod{
+            color: black;
+            word-spacing: 10px;
+            font-size: 40px;
+            position: relative;
+            text-shadow: 0.5px 0.5px 1px yellow,-0.5px -0.5px 1px yellow;
+        }
+        #zips .zimsod::after{
+            content: "";
+            width: 47vh;
+            position: absolute;
+            bottom: -2vh;
+            left: 0;
+            border: 2px solid yellow;
+            background: yellow;
+            animation-name: bot;
+            animation-duration: 7s;
+            animation-iteration-count: infinite;
+        }
+        #zips .zimindiv .bot{
+            width: 50vh;
+            height: var(--bunds);
+            background: yellow;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 4vh 2vh;
+            align-items: center;
+            font-family: cursive;
+            box-shadow: 1px 1px 1px black,-1px -1px 1px black;
+        }
+        #zips .zimindiv .bot button{
+            width: 100%;
+            height: 4vh;
+            color: yellow;
+            font-family: cursive;
+            font-size: 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: black;
+            border: none;
+            cursor: not-allowed;
+        }
+        @keyframes bot {
+            30%{
+                border: 2px solid rgb(255, 0, 0);
+            }
+        }
+        #zips .botid{
+            width: 50vh;
+            height: var(--bunds);
+            background: yellow;
+        }
+        #zips .zimindiv{
+            width: 90%;
+            height: fit-content;
+            display: flex;
+            justify-content: space-between;
+        }
+        footer{
+            width: 100%;
+            height: 30vh;
+            background: rgb(0, 0, 0);
+            margin-top: 40vh;
+            box-shadow:0px -0.5px 1px yellow;
+            display:flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding-bottom: 2vh;
+        }
+        footer p{
+            color: yellow;
+            font-family: cursive;
+            animation-name: dawg;
+            animation-duration: 8s;
+            animation-iteration-count: infinite;
+        }
+        @keyframes dawg {
+            20%{
+                color:rgb(246, 168, 11);
+            }
+        }
+        .ham{
+            display:none;
+        }
+        .hamdl{
+            display:none;
+        }
+        footer .endlinks{
+            padding-left: 2vh;
+            height: 30vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 2vh;
+            padding-top: 4vh;
+        }
+        footer .endlinks .email_con_fsd{
+            animation: none;
+            cursor: pointer;
+        }
+        footer .endlinks h1{
+            color: yellow;
+        }
+        @media screen and (max-width:782px) {
+            body{
+                overflow-x: hidden;
+            }
+            nav .lknsa{
+                display: none;
+            }
+            .lknsad{
+                width: 90%;
+                justify-self: center;
+                height: 40vh;
+                background: black;
+                position: fixed;
+                border: 0.001px solid yellow;
+                top: 20vh;
+                box-shadow: 0.4px 0.4px 1px black , -0.4px -0.4px 1px black;
+                z-index: 2;
+                display: none;
+                flex-direction: column;
+                align-items: center;
+                justify-content: space-evenly;
+                animation-name: border_amk;
+                animation-duration: 4s;
+                animation-iteration-count: infinite;
+            }
+            @keyframes border_amk {
+                50%{
+                    border: 0.001px solid rgb(255, 55, 0);
+                }
+            }
+            .lknsad a{
+                background: yellow;
+                font-size: 20px;
+                color: black;
+                font-family: cursive;
+                padding: 1vh;
+                width: 90%;
+                display: flex;
+                justify-content: center;
+                text-decoration: none;
+                align-items: center;
+                z-index: 1;
+            }
+            nav .tog_lan{
+                right: 20vh;
+            }
+            .wel{
+                flex-direction: column;
+                align-items: center;
+                height: 130vh;
+            }
+            .welcome{
+                margin: 0;
+                width: 90%;
+                height: 90vh;
+                border: none;
+            }
+            #zips .zimindiv{
+                flex-direction: column;
+                align-items: center;
+                height: 200vh;
+            }
+            #zips{
+                height: 200vh;
+            }
+            .ham{
+                position:absolute;
+                right: 3vh;
+                width: 4vh;
+                border: 2px solid yellow;
+                display: flex;
+            }
+            .ham::after{
+                content:"";
+                width: 4.1vh;
+                border: 2px solid yellow;
+                position: absolute;
+                top: 0.82vh;
+                right: -0.3vh;
+            }
+            .ham::before{
+                content:"";
+                width: 4.1vh;
+                border: 2px solid yellow;
+                position: absolute;
+                top: 1.8vh;
+                right: -0.3vh;
+            }
+            .hamdl{
+                position:absolute;
+                right: 3vh;
+                width: 4vh;
+                border: 2px solid yellow;
+                display: none;
+            }
+            .hamdl::after{
+                content:"";
+                width: 4.1vh;
+                border: 2px solid yellow;
+                position: absolute;
+                top: 0.82vh;
+                right: -0.3vh;
+            }
+            .hamdl::before{
+                content:"";
+                width: 4.1vh;
+                border: 2px solid yellow;
+                position: absolute;
+                top: 1.8vh;
+                right: -0.3vh;
+            }
+            .language{
+                right: 17.2vh;
+                box-shadow: 0.5px 0.5px 1px black,-0.5px -0.5px 1px black;
+            }
+            footer{
+                width: 100%;
+                height: 35vh;
+            }
+            .endlinks h1{
+                font-family: Arial, Helvetica, sans-serif;
+                font-size: 25px;
+            }
+            .endlinks p{
+                font-size: 16px;
+            }
+            .iyiibot_iyiibot{
+                font-size: 25px;
+            }
+            .wel .after{
+                background-color: red;
+                display: none;
+            }
+            .wel .before{
+                background-color: red;
+                display: none;
+            }
+            .togglefollow{
+                z-index: 1;
+                box-shadow: 0.5px 0.5px 1px black,-0.5px -0.5px 1px black;
+            }
+            .iyiibot_iyiibot{
+                width: 23vh;
+            }
+            .follow{
+                width: 90%;
+                align-self: center;
+                justify-self: center;
+            }
+        }
+    </style>
+    <title>IYII BOT</title>
+</head>
+<body>
+    <nav>
+        <p class="iyiibot_iyiibot"><marquee behavior="" direction="left">IYII BOT</marquee></p>
+        <label for="tog_lan" class="tog_lan">ENG</label>
+        <input type="checkbox" id="tog_lan" hidden>
+        <div class="lknsa">
+            <a id="cont">Contact</a>
+            <a id="rep">Repo</a>
+            <a id="zpd">ZIP packs</a>
+        </div>
+
+        <label for="fishdera" class="ham"></label>
+        <input type="radio" name="formidable" id="fishdera" hidden>
+        <label for="fishder" class="hamdl"></label>
+        <input type="radio" name="formidable" id="fishder" hidden>
+    </nav>
+
+    <div class="lknsad">
+        <a href="https://whatsapp.com/channel/0029Vb5dgeB4o7qPdEYcc812" target="_blank" id="cont">Contact</a>
+        <a href="https://github.com/Iyiiola" target="_blank" id="rep">Repo</a>
+        <a href="#zips" id="zpd">ZIP packs</a>
+    </div>
+
+    <label class="togglefollow" for="togglefollow"><</label>
+    <input type="checkbox" name="" id="togglefollow" hidden>
+    <div class="follow">
+  <div class="list">
+    <p id="close_up">X</p>
+  </div>
+
+  <div class="chatbox"
+       style="padding:2vh;height:60vh;overflow-y:auto;display:flex;flex-direction:column;gap:1.2vh;
+              background:black;color:yellow;font-family:cursive;font-size:15px;border-top:1px solid yellow;
+              border-bottom:1px solid yellow;">
+    <p style="align-self:center;opacity:0.7;" id="botask">👋 Hi! I'm IYII Bot — ask me anything!</p>
+  </div>
+
+  <div style="display:flex;width:100%;padding:1vh;gap:1vh;background:black;border-top:1px solid yellow;">
+    <input id="userInput" type="text"
+           placeholder="Ask IYII Bot..."
+           style="flex:1;padding:1vh;border:none;outline:none;font-family:cursive;
+                  background:black;color:yellow;border:1px solid yellow;">
+    <button id="sendBtn"
+            style="background:yellow;color:black;border:none;padding:1vh 2vh;cursor:pointer;
+                   font-family:cursive;font-weight:bold;">Send</button>
+  </div>
+</div>
+
+
+
+    <div class="wel">
+        <div class="after"></div>
+        <div class="before"></div>
+        <div class="welcome">
+            <h1 id="cuunt">- WELCOME -</h1>
+            <p class="welcoming">Hey, welcome!👋to the official website for Iyii bot. Join about 50 users who have currently tested this bot and have given good recomendations about it.After downloading the ZIP file for <b>IYII BOT</b> which is currently the only available bot, head to the links provided through the side template and proceed for deployment. Make sure to read the documentations and other related files before using any of our available bots. Alternatively, you can watch the tutorials provided through links. If you have any contributions to this bot, Please don't hesitate to contact the bot creator.</p>
+        </div>
+
+        <div class="users_info">
+            <div><p class="fdusers">Total Users:</p><p>56</p></div>
+            <div><p class="fdreports">Total reports:</p><p>3</p></div>
+            <div><p class="fdcontrib">Total contributions:</p><p>1</p></div>
+        </div>
+    </div>
+
+
+    <div id="zips">
+
+        <h1 class="zimsod">Download ZIP files</h1>
+
+        <div class="zimindiv">
+            <div class="bot">
+                <h1>IYII BOT V2.0</h1>
+                <button style="cursor: pointer;" title="Get ZIP file right here" id="iyiibotdownload">Download ZIP</button>
+            </div>
+
+            <div class="bot">
+                <h1>N/A</h1>
+                <button title="This project is not yet available" id="pasdipon">ZIP N/A</button>
+            </div>
+
+            <div class="bot">
+                <h1>N/A</h1>
+                <button title="This project is not yet available" id="availc">ZIP N/A</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="language">
+        <label for="tog_eng" class="eng_tog" style="background: black;color: yellow;">ENG</label><input type="radio"  checked id="tog_eng" hidden name="given">
+        <label for="tog_fra" class="fra_tog">FRA</label><input type="radio" id="tog_fra" hidden name="given">
+    </div>
+
+    <footer>
+        <div class="endlinks">
+            <h1>All rights reserved</h1>
+            <p id="email_con_fsd" class="email_con_fsd">Contact me through email</p>
+            <p id="whatsapp_con_fsd" class="email_con_fsd">Contact me through whatsapp</p>
+        </div>
+        <p id="copy">Iyiola Abifarin &copy; </p>
+    </footer>
+
+</body>
+</html>
+
+
+<!-- All right reserved...
+ This piece of software is a property of Iyiola Abifarin Enoch and it should not be used illegally. -->
+
+<!-- I am so delighted you took your time to view my source code ! -->
+
+<!-- Copyright at 2025 -->
